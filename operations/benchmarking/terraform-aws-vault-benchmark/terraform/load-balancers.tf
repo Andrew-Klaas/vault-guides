@@ -10,7 +10,7 @@ resource "aws_lb" "telemetry" {
 #Grafana
 resource "aws_lb_target_group" "grafana" {
   port     = 3000
-  protocol = "HTTP"
+  protocol = "HTTPS"
   vpc_id   = "${module.vpc.vpc_id}"
 
   health_check {
@@ -21,7 +21,7 @@ resource "aws_lb_target_group" "grafana" {
 resource "aws_lb_listener" "grafana" {
   load_balancer_arn = "${aws_lb.telemetry.arn}"
   port              = "3000"
-  protocol          = "HTTP"
+  protocol          = "HTTPS"
 
   default_action {
     target_group_arn = "${aws_lb_target_group.grafana.arn}"
